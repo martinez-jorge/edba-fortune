@@ -1,0 +1,41 @@
+meta:
+  name: BakerRipley 
+  link: https://bakerripley.org/ 
+
+logo:
+  images:
+    orig: assets/logos/br-logo-orig.png 
+  small: orig
+  medium: orig
+  large: orig
+
+color:
+  palette:
+    orange: "#ff6900"
+    blue: "#00abc8"
+    green: "#71a850"
+    navy: "#005f77"
+    red: "#cE0E2d"
+    purple: "#672666"
+    gray: "#dcddde"
+    black: "#231f20"
+  primary: orange
+  secondary: blue
+  success: green
+  warning: purple
+  danger: red
+
+typography:
+  fonts:
+    - family: Archivo
+      source: google
+    - family: BakerRipley Condensed
+      source: file
+      files: 
+        - path: assets/fonts/BakerRipley-Condensed.otf
+  base:
+    family: Archivo 
+  headings:
+    family: BakerRipley Condensed 
+  link:
+    color: blue 

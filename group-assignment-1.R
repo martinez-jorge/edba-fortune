@@ -56,29 +56,33 @@ t.test(female$roi, mu=3.918)
 
 # independent sample t-test -----------------------------------------------
 
+# refactor so the comparison group is female not male
+data <- data |> 
+  mutate(ceo_woman=fct_relevel(ceo_woman, "yes", "no"))
+
 t.test(roi ~ ceo_woman, data=data)
 
 # Welch Two Sample t-test
 # 
 # data:  roi by ceo_woman
-# t = 0.72936, df = 95.82, p-value = 0.4676
-# alternative hypothesis: true difference in means between group no and group yes is not equal to 0
+# t = -0.72936, df = 95.82, p-value = 0.4676
+# alternative hypothesis: true difference in means between group yes and group no is not equal to 0
 # 95 percent confidence interval:
-#   -3.940186  8.517553
+#   -8.517553  3.940186
 # sample estimates:
-#   mean in group no mean in group yes 
-#           4.107961          1.819277 
+#   mean in group yes  mean in group no 
+#            1.819277          4.107961 
 
-# test equal variances assumption
-t.test(roi ~ ceo_woman, data=data, var.equal=FALSE)
-
+# # test equal variances assumption
+# t.test(roi ~ ceo_woman, data=data, var.equal=FALSE)
+# 
 # Welch Two Sample t-test
 # 
 # data:  roi by ceo_woman
-# t = 0.72936, df = 95.82, p-value = 0.4676
-# alternative hypothesis: true difference in means between group no and group yes is not equal to 0
+# t = -0.72936, df = 95.82, p-value = 0.4676
+# alternative hypothesis: true difference in means between group yes and group no is not equal to 0
 # 95 percent confidence interval:
-#   -3.940186  8.517553
+#   -8.517553  3.940186
 # sample estimates:
-#   mean in group no mean in group yes 
-#           4.107961          1.819277 
+#   mean in group yes  mean in group no 
+#            1.819277          4.107961 
